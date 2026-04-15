@@ -28,6 +28,10 @@ final class BillplzServiceProvider extends ServiceProvider
     {
         $base = dirname(__DIR__);
 
+        if ((bool) $this->app['config']->get('billplz.routes.enabled', true)) {
+            $this->loadRoutesFrom($base.'/routes/billplz.php');
+        }
+
         $this->publishes([
             $base.'/config/billplz.php' => $this->app->configPath('billplz.php'),
         ], 'billplz-config');

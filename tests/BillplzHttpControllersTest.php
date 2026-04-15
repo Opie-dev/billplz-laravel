@@ -27,6 +27,7 @@ final class BillplzHttpControllersTest extends TestCase
             $config->set('billplz.sandbox', true);
             $config->set('billplz.x_signature_key', 'test-webhook-secret');
             $config->set('billplz.default_api_version', 'v3');
+            $config->set('billplz.routes.enabled', false);
         });
     }
 

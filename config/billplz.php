@@ -51,4 +51,22 @@ return [
     | Query string key Billplz appends on callback_url redirect (check API docs for your version).
     */
     'callback_bill_id_query' => 'id',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Package routes (optional)
+    |--------------------------------------------------------------------------
+    | When enabled, this package automatically registers the webhook and callback
+    | endpoints using the controllers shipped by the package.
+    |
+    | Defaults:
+    | - middleware: ['api'] (avoids CSRF, sessions, and cookies by default)
+    | - names: billplz.webhook, billplz.callback
+    |
+    | You can disable this and register routes manually if you need full control.
+    */
+    'routes' => [
+        'enabled' => true,
+        'middleware' => ['api'],
+    ],
 ];

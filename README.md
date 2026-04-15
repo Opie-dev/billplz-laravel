@@ -26,13 +26,22 @@ This installs **`billplz/billplz-php`** automatically.
 
 Laravel **package discovery** registers the provider and facade by default.
 
+### Quick start (minimal wiring)
+
+- Set your `.env` values (see table below).
+- This package **auto-registers** webhook + callback routes by default (middleware `api`).
+  - Webhook: `POST /webhooks/billplz`
+  - Callback: `GET /payments/billplz/return`
+
 Publish **config** (optional):
 
 ```bash
 php artisan vendor:publish --tag=billplz-config
 ```
 
-Register **webhook** and **browser callback** routes in your app (paths and query-key come from `config/billplz.php`):
+### Manual routes (optional)
+
+If you disable auto routes (`billplz.routes.enabled=false`), register **webhook** and **browser callback** routes in your app (paths and query-key come from `config/billplz.php`):
 
 ```php
 // routes/web.php
