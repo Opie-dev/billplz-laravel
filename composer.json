@@ -1,0 +1,51 @@
+{
+    "name": "syaafi/billplz-laravel",
+    "description": "Laravel integration for the Billplz PHP SDK (service provider, config, facade)",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.4",
+        "illuminate/support": "^11.0|^12.0",
+        "syaafi/billplz-php": "^1.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Billplz\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Billplz\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Billplz\\Laravel\\BillplzServiceProvider"
+            ],
+            "aliases": {
+                "Billplz": "Billplz\\Laravel\\Facades\\Billplz"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../billplz-php",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}

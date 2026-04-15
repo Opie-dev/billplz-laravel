@@ -1,0 +1,17 @@
+/.phpunit.cache/
+/vendor/
+
+# Local env / secrets
+/.env
+/.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+
+# Coverage / tooling output
+/coverage/
+/.php_cs.cache
+/.php-cs-fixer.cache
